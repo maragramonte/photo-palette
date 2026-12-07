@@ -19,12 +19,9 @@
   <meta property="og:image:alt" content="Photo Palette: una foto de tulipanes rojos y flores amarillas junto a los seis colores vivos que saca la API">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- La hoja de Google Fonts no bloquea el primer pintado: el titular sale con la fuente del
-       sistema y la de la web entra cuando llega. Bloqueando, Lighthouse en móvil perdía ~1,6 s (I02). -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap"></noscript>
+  <!-- La fuente se sirve desde aquí (css/tokens.css) y no desde Google Fonts, para que la IP
+       de quien entra no le llegue a Google. Precargada para que el titular no tarde en cambiar. -->
+  <link rel="preload" as="font" type="font/woff2" href="fuentes/schibsted-grotesk-latin-wght-normal.woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/app.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -157,6 +154,18 @@
 
   <footer class="pie">
     <p>Fotos y código de Mar Agramonte. El <a href="https://github.com/maragramonte/photo-palette" rel="noopener">código fuente</a> está en GitHub.</p>
+    <details class="pie__privacidad">
+      <summary>Privacidad</summary>
+      <p>Esta web no usa cookies ni analítica, no guarda nada en tu navegador y, al abrirla, no pide nada a terceros.</p>
+      <p>Si subes una foto, viaja por HTTPS a la API de Photo Palette, alojada en
+        <a href="https://render.com/privacy" rel="noopener">Render</a>. Se analiza en memoria y se descarta al responder:
+        no se guardan ni la foto ni su paleta.</p>
+      <p>Para frenar abusos, la API cuenta cuántas fotos llegan desde cada IP y la olvida a los diez minutos.
+        Render, como proveedor del servidor, puede anotar la IP y la hora de cada petición en sus registros.</p>
+      <p>Responsable: Mar Agramonte. Para cualquier duda, o para ejercer tus derechos de protección de datos, abre una
+        <a href="https://github.com/maragramonte/photo-palette/issues" rel="noopener">incidencia en GitHub</a>.
+        También puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">AEPD</a>.</p>
+    </details>
   </footer>
 
   <!-- Panel de detalle: hoja desde abajo en móvil, panel lateral en escritorio. -->

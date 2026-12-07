@@ -889,6 +889,23 @@ a {
   font-size: var(--txt-xs);
 }
 
+.pie__privacidad {
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: var(--e-2) auto 0;
+  padding-inline: var(--e-3);
+}
+
+.pie__privacidad > summary {
+  cursor: pointer;
+  width: fit-content;
+}
+
+.pie__privacidad > p {
+  max-width: 65ch;
+  margin-top: var(--e-1);
+}
+
 .vacio {
   padding: var(--e-5) var(--e-3);
   background: var(--surface);
